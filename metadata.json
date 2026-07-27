@@ -1,0 +1,8 @@
+{
+  "name": "Remix: iVentoy Network Boot \u0026 MultiOS Suite",
+  "description": "A comprehensive iVentoy \u0026 Ventoy reverse-engineered management platform supporting PXE booting, ISO/VHD/VHDX/IMG image indexing, bootloader config generators, and virtual PXE simulator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

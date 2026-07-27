@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iVentoy Web Linux 伺服器部署與使用完整教學手冊</title>
+  <style>
+    :root {
+      --bg-color: #0f172a;
+      --card-bg: #1e293b;
+      --border-color: #334155;
+      --primary: #06b6d4;
+      --primary-hover: #0891b2;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-green: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-purple: #a855f7;
+      --code-bg: #020617;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 3rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border-radius: 9999px;
+      background-color: rgba(6, 182, 212, 0.2);
+      color: var(--primary);
+      border: 1px solid rgba(6, 182, 212, 0.3);
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.025em;
+    }
+
+    p.subtitle {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+
+    .section {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 1rem;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 0.5rem;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      color: #e2e8f0;
+      margin: 1.25rem 0 0.5rem 0;
+    }
+
+    p, ul, ol {
+      color: #cbd5e1;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+
+    ul, ol {
+      padding-left: 1.5rem;
+    }
+
+    li {
+      margin-bottom: 0.5rem;
+    }
+
+    pre {
+      background-color: var(--code-bg);
+      border: 1px solid #1e293b;
+      border-radius: 0.75rem;
+      padding: 1.25rem;
+      overflow-x: auto;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 0.875rem;
+      color: #38bdf8;
+      margin: 1rem 0;
+    }
+
+    code {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      background-color: var(--code-bg);
+      padding: 0.2rem 0.4rem;
+      border-radius: 0.25rem;
+      color: #38bdf8;
+      font-size: 0.9em;
+    }
+
+    .alert {
+      padding: 1rem 1.25rem;
+      border-radius: 0.75rem;
+      margin: 1rem 0;
+      font-size: 0.9rem;
+    }
+
+    .alert-info {
+      background-color: rgba(6, 182, 212, 0.1);
+      border: 1px solid rgba(6, 182, 212, 0.3);
+      color: #67e8f9;
+    }
+
+    .alert-warning {
+      background-color: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      color: #fcd34d;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    .card {
+      background-color: var(--bg-color);
+      border: 1px solid var(--border-color);
+      padding: 1.25rem;
+      border-radius: 0.75rem;
+    }
+
+    .card-title {
+      font-weight: 700;
+      color: #f1f5f9;
+      margin-bottom: 0.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: var(--primary);
+      color: #000;
+      font-weight: 700;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-2px);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-color);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">iVentoy PXE Web Suite v2.0</span>
+      <h1>Linux 可執行代碼匯出與部署測試教學手冊</h1>
+      <p class="subtitle">涵蓋專案匯出方式、Linux (Ubuntu/Debian/RHEL) 一鍵部署、Systemd 常駐服務與多作業系統 PXE 網路引導教程</p>
+    </header>
+
+    <!-- 0. 匯出與測試說明 -->
+    <div class="section">
+      <h2>1. 專案代碼匯出與發送說明 (Export & Delivery)</h2>
+      <p>由於 Google AI Studio 的沙盒安全機制，無法直接透過背景對外寄送 Email 附件或存取個人外部雲端硬碟，但您隨時可以透過以下方式取得完整代碼並在您自己的 Linux 實體機/虛擬機中進行測試：</p>
+      
+      <div class="grid">
+        <div class="card">
+          <div class="card-title">方法一：AI Studio 右上角選單匯出 (推薦)</div>
+          <p>在畫面的右上角點選 <strong>Settings / Share</strong> 選單，點擊 <strong>「Export to GitHub」</strong> 或 <strong>「Download ZIP」</strong>，即可將包含完整原始碼、前端介面與 Node.js 後端服務打包下載。</p>
+        </div>
+        <div class="card">
+          <div class="card-title">方法二：下載此 HTML 教程與部署腳本</div>
+          <p>您可以在此網頁下方直接下載本教學 HTML 檔案 (`iventoy_manual.html`) 以及自動化部署腳本 (`deploy_iventoy.sh`)，方便留存或轉寄至您的 Email。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1. Linux 環境需求與相依套件 -->
+    <div class="section">
+      <h2>2. Linux 系統需求與環境準備</h2>
+      <p>本專案基於 Node.js + Express + Vite + PXE 核心服務架構，支援多種主流 Linux 發行版：</p>
+      <ul>
+        <li><strong>作業系統：</strong> Ubuntu 20.04 / 22.04 / 24.04 LTS、Debian 11 / 12、RHEL / CentOS 8/9、Arch Linux</li>
+        <li><strong>核心套件：</strong> Node.js (v18 或 v20 LTS)、npm、systemd、curl, wget, tftp-hpa (選用)</li>
+      </ul>
+
+      <h3>安裝 Node.js 18 LTS (Ubuntu/Debian 範例)</h3>
+      <pre><code># 更新系統套件庫
+sudo apt-get update && sudo apt-get install -y curl build-essential git
+
+# 使用 NodeSource 安裝 Node.js 20 LTS
+curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+sudo apt-get install -y nodejs
+
+# 確認 Node.js 及 npm 版本
+node -v
+npm -v</code></pre>
+    </div>
+
+    <!-- 2. 自動化部署腳本 -->
+    <div class="section">
+      <h2>3. 一鍵安裝與編譯執行步驟 (Quick Start)</h2>
+      <p>將匯出的專案解壓縮後，在 Linux 終端機中執行以下指令：</p>
+
+      <pre><code># 1. 進入專案目錄
+cd iventoy-web
+
+# 2. 安裝套件依賴
+npm install
+
+# 3. 設定環境變數 (.env)
+cp .env.example .env
+# 如果需要使用 AI Boot Advisor 診斷功能，請填入 GEMINI_API_KEY
+# nano .env
+
+# 4. 編譯生產環境 (Build)
+npm run build
+
+# 5. 啟動伺服器 (Server Port: 3000)
+npm run start</code></pre>
+
+      <div class="alert alert-info">
+        <strong>提示：</strong> 啟動後，請在瀏覽器輸入 <code>http://&lt;Linux伺服器IP&gt;:3000</code> 即可開啟 iVentoy Web 控制台！
+      </div>
+    </div>
+
+    <!-- 3. Systemd 常駐服務配置 -->
+    <div class="section">
+      <h2>4. 設定 Systemd Linux 背景常駐服務</h2>
+      <p>若希望 iVentoy PXE 伺服器在 Linux 開機時自動在背景啟動，請建立 Systemd 服務文件：</p>
+
+      <pre><code># 建立 /etc/systemd/system/iventoy.service
+sudo nano /etc/systemd/system/iventoy.service</code></pre>
+
+      <p>將以下內容貼入文件中（請依實際路徑修改 WorkingDirectory）：</p>
+
+      <pre><code>[Unit]
+Description=iVentoy Web Network Boot Server
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/iventoy-web
+ExecStart=/usr/bin/node dist/server.cjs
+Restart=always
+RestartSec=10
+Environment=NODE_ENV=production
+Environment=PORT=3000
+
+[Install]
+WantedBy=multi-user.target</code></pre>
+
+      <p>啟用並啟動服務：</p>
+      <pre><code>sudo systemctl daemon-reload
+sudo systemctl enable iventoy
+sudo systemctl start iventoy
+
+# 檢查執行狀態
+sudo systemctl status iventoy</code></pre>
+    </div>
+
+    <!-- 4. 防火牆與 PXE 網路通訊埠設定 -->
+    <div class="section">
+      <h2>5. 防火牆 Port 連線埠開放設定</h2>
+      <p>PXE 網路引導需要使用以下 UDP 與 TCP 連線埠，請確保防火牆開放相關 Port：</p>
+
+      <ul>
+        <li><code>UDP 67 / 68</code>：DHCP / BOOTP 協定 (PXE 用戶端取得 IP)</li>
+        <li><code>UDP 69</code>：TFTP 伺服器 (傳送 bootloader 核心引導檔)</li>
+        <li><code>UDP 4011</code>：PXE Proxy 模式專用埠</li>
+        <li><code>TCP 10809</code>：iVentoy PXE 控制通道</li>
+        <li><code>TCP 3000</code>：iVentoy Web 網頁管理控制台</li>
+      </ul>
+
+      <h3>UFW (Ubuntu 防火牆) 設定指令：</h3>
+      <pre><code>sudo ufw allow 67/udp
+sudo ufw allow 68/udp
+sudo ufw allow 69/udp
+sudo ufw allow 4011/udp
+sudo ufw allow 10809/tcp
+sudo ufw allow 3000/tcp
+sudo ufw reload</code></pre>
+    </div>
+
+    <!-- 5. 使用教學與鏡像管理 -->
+    <div class="section">
+      <h2>6. 功能模組與實作測試使用教學</h2>
+      
+      <h3>(1) 鏡像庫管理 (Image Library - ISO / VHD / VHDX / IMG)</h3>
+      <p>iVentoy 支援原生 VentoyVHD 驅動掛載與 vdiskchain 核心 Hook：</p>
+      <ul>
+        <li><strong>ISO 檔：</strong> 包含 Linux (Ubuntu/Debian/CentOS)、Windows 10/11、WinPE 及 Proxmox VE / ESXi 虛擬化系統。</li>
+        <li><strong>VHD / VHDX 檔：</strong> 支援固定大小 (Fixed) 與動態擴展 (Dynamic) 的 Windows VHD 開機映像，內建 512B / 4096B 磁區動態校正。</li>
+        <li><strong>IMG / RAW 檔：</strong> 適用於輕量級救援工具與嵌入式軟體（如 MemTest86, FreeDOS）。</li>
+      </ul>
+
+      <h3>(2) 自動安裝設定檔 (AutoInstall Studio)</h3>
+      <p>內建靜默安裝範本，支援 Windows <code>autounattend.xml</code> 與 Linux Kickstart <code>ks.cfg</code>：</p>
+      <ul>
+        <li>設定硬碟自動分割 (GPT/MBR)、預設管理員密碼、時區與預裝套件。</li>
+        <li>可以在 UI 中隨時複製或匯出 XML / Config 腳本。</li>
+      </ul>
+
+      <h3>(3) VentoyPlugson 視覺化設定編輯器</h3>
+      <p>即時編輯生成 <code>ventoy.json</code> 配置文件，包含全螢幕選單主題、自訂 Coreboot / Grub 參數及開機密碼保護。</p>
+
+      <h3>(4) PXE 虛擬開機模擬器 (PXE Boot Simulator)</h3>
+      <p>內建 BIOS / UEFI 二進制載入模擬器，可模擬 Client 端從網卡 PXE ROM 開機、取得 DHCP Offer、下載 TFTP 核心檔至開機選單的完整流程。</p>
+    </div>
+
+    <!-- 6. 腳本下載區 -->
+    <div class="section">
+      <h2>7. 下載自動化 Linux 部署腳本</h2>
+      <p>您可以直接將以下內容儲存為 <code>deploy.sh</code> 在 Linux 上執行：</p>
+
+      <pre><code>#!/usr/bin/env bash
+# iVentoy Web Linux One-Click Deployment Script
+set -e
+
+echo "[iVentoy] Starting Installation & Setup..."
+
+if ! command -v node &> /dev/null; then
+    echo "[iVentoy] Installing Node.js 20..."
+    curl -fsSL https://deb.nodesource.com/setup_20.x | bash -
+    apt-get install -y nodejs build-essential
+fi
+
+echo "[iVentoy] Installing Dependencies..."
+npm install
+
+echo "[iVentoy] Building Production Application..."
+npm run build
+
+echo "[iVentoy] Setup Complete! Run 'npm run start' or enable systemd service."
+</code></pre>
+    </div>
+
+    <footer>
+      <p>© 2026 iVentoy Web Suite — Reverse-Engineered Multiboot PXE Deployment Platform</p>
+    </footer>
+  </div>
+</body>
+</html>
